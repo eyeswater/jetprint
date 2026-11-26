@@ -1,0 +1,7 @@
+// JetPrint —— 手机直连 HP LaserJet P2055d（PCL5 光栅）打印 App
+// 根构建脚本：只声明插件版本，具体配置在各模块内
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+    id 'org.jetbrains.kotlin.android' version '2.0.21' apply false
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.0.21' apply false
+}

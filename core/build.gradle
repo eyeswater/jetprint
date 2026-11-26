@@ -1,0 +1,12 @@
+plugins {
+    id 'java-library'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+dependencies {
+    // core 刻意不依赖任何第三方库：它是纯 JVM 的 PCL5 编码器，可在 PC 上直接跑自检
+}

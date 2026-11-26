@@ -1,0 +1,25 @@
+# ---- 构建产物 ----
+build/
+app/build/
+core/build/
+tools/build/
+.gradle/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ---- 本机日志与测试产物（体积大、含本机路径）----
+logs/
+
+# ---- 第三方源码（GPLv2，按脚本单独获取，不并入本仓库）----
+third_party/
+
+# ---- 交付文档（含本机生成的技术报告，不随源码发布）----
+docs/*.docx
+
+# ---- 系统垃圾 ----
+Thumbs.db
+.DS_Store

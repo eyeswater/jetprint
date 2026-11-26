@@ -1,0 +1,55 @@
+plugins {
+    id 'application'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+application {
+    mainClass = 'com.jetprint.tools.SelfTest'
+}
+
+dependencies {
+    implementation project(':core')
+}
+
+// gradle :tools:run 会把 PCL 产物与日志写到工程 logs/ 目录
+tasks.named('run') {
+    workingDir = rootProject.projectDir
+    systemProperty 'java.awt.headless', 'true'
+}
+
+// Office 解析自检：gradle :tools:officeTest
+tasks.register('officeTest', JavaExec) {
+    group = 'verification'
+    description = '解析 testdata 下的 docx/xlsx/pptx，核对抽取结果'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.jetprint.tools.OfficeTest'
+    workingDir = rootProject.projectDir
+    systemProperty 'java.awt.headless', 'true'
+}
+
+// 校验任意 .pcl：gradle :tools:inspect -Pfile=xxx.pcl [-Prows=7016] [-Pbytes=621]
+tasks.register('zjsCompare', JavaExec) {
+    group = 'verification'
+    description = '把 ZjsEncoder 的容器与 foo2zjs 的输出逐字节比对'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.jetprint.tools.ZjsCompare'
+    workingDir = rootProject.projectDir
+    systemProperty 'java.awt.headless', 'true'
+}
+
+tasks.register('inspect', JavaExec) {
+    group = 'verification'
+    description = '对 .pcl 文件做结构校验（手机导出产物也可用）'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.jetprint.tools.Inspect'
+    workingDir = rootProject.projectDir
+    args = [
+            project.findProperty('file') ?: 'logs/artifacts/selftest-A4-600dpi-simplex.pcl',
+            (project.findProperty('rows') ?: '7016').toString(),
+            (project.findProperty('bytes') ?: '621').toString()
+    ]
+}
