@@ -1,4 +1,4 @@
-BSD Zero Clause License (0BSD)
+BSD Zero Clause License
 
 Copyright (c) 2026 JetPrint contributors
 
@@ -12,9 +12,3 @@ INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
 LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
 OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
-
----
-
-为什么选 0BSD：它是目前限制最少的开源协议之一 ——
-可以商用、可以闭源再分发、可以改名，**甚至不需要保留版权声明**。
-如果你希望别人必须署名，把本文件换成 MIT 即可（其余代码不用改）。
